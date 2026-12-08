@@ -20,7 +20,6 @@ public:
 	virtual EDataValidationResult IsDataValid(class FDataValidationContext& Context) const override;
 #endif
 	
-	UFUNCTION(BlueprintPure)
 	virtual bool IsRuntimeDataValid() const override;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data")
