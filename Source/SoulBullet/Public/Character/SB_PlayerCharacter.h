@@ -11,6 +11,8 @@
 class UCameraComponent;
 class USpringArmComponent;
 class USB_InputDataAsset;
+class USB_MeleeWeaponComponent;
+class USB_SoulGunWeaponComponent;
 
 UCLASS()
 class SOULBULLET_API ASB_PlayerCharacter : public ASB_BaseCharacter
@@ -32,6 +34,13 @@ private:
 	
 	UPROPERTY(EditDefaultsOnly, Category = "Input", meta = (AllowPrivateAccess = true))
 	TObjectPtr<USB_InputDataAsset> InputDataAsset;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Camera", meta = (AllowPrivateAccess = true))
+	TObjectPtr<USB_MeleeWeaponComponent> MeleeWeaponComponent;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Camera", meta = (AllowPrivateAccess = true))
+	TObjectPtr<USB_SoulGunWeaponComponent> SoulGunWeaponComponent;
+	
 	
 	void InputMove(const FInputActionValue& InputActionValue);
 	void InputLook(const FInputActionValue& InputActionValue);

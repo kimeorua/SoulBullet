@@ -20,6 +20,11 @@ EDataValidationResult USB_MeleeWeaponDataAsset::IsDataValid(class FDataValidatio
 		Context.AddError(FText::FromString(FString::Printf(TEXT("[%s] WeaponMesh가 지정되지 않았습니다!"), *GetName())));
 		Result = EDataValidationResult::Invalid;
 	}
+	if (!AttachSocketName.IsValid())
+	{
+		Context.AddError(FText::FromString(FString::Printf(TEXT("[%s] AttachSocketName이 지정되지 않았습니다!"), *GetName())));
+		Result = EDataValidationResult::Invalid;
+	}
 	return Result;
 }
 

@@ -7,7 +7,6 @@
 #include "SB_MeleeWeaponDataAsset.generated.h"
 
 class UStaticMesh;
-class UAnimMontage;
 
 UCLASS()
 class SOULBULLET_API USB_MeleeWeaponDataAsset : public USB_BaseDataAsset
@@ -24,4 +23,10 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data")
 	TObjectPtr<UStaticMesh> WeaponMesh;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data")
+	FName AttachSocketName;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data")
+	FVector WeaponScale = FVector(1.0f, 1.0f, 1.0f);
 };

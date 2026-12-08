@@ -10,6 +10,8 @@ ASB_Weapon::ASB_Weapon()
 	
 	WeaponMesh = CreateDefaultSubobject<UStaticMeshComponent>("WeaponMesh");
 	SetRootComponent(WeaponMesh);
+	
+	WeaponMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
 void ASB_Weapon::SetWeaponMesh(UStaticMesh* Mesh)

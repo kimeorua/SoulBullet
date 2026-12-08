@@ -11,6 +11,8 @@
 #include "GameFramework/SpringArmComponent.h"
 
 #include "SB_Tags.h"
+#include "Component/Weapon/SB_MeleeWeaponComponent.h"
+#include "Component/Weapon/SB_SoulGunWeaponComponent.h"
 #include "GAS/ASC/SB_AbilitySystemComponent.h"
 #include "PlayerController/SB_PlayerController.h"
 
@@ -35,6 +37,9 @@ ASB_PlayerCharacter::ASB_PlayerCharacter()
 	GetCharacterMovement()->bOrientRotationToMovement = true;
 	GetCharacterMovement()->bUseControllerDesiredRotation = false;
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, 500.0f, 0.0f);
+	
+	MeleeWeaponComponent = CreateDefaultSubobject<USB_MeleeWeaponComponent>(TEXT("MeleeWeaponComponent"));
+	SoulGunWeaponComponent = CreateDefaultSubobject<USB_SoulGunWeaponComponent>(TEXT("SoulGunWeaponComponent"));
 }
 
 void ASB_PlayerCharacter::BeginPlay()

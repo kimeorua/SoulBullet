@@ -4,17 +4,29 @@
 
 #include "CoreMinimal.h"
 #include "Component/SB_BaseComponent.h"
+#include "DeveloperSettings/SB_DeveloperSetting_MeleeWeapon.h"
 #include "SB_MeleeWeaponComponent.generated.h"
 
-/**
- * 
- */
+class USB_MeleeWeaponDataAsset;
+class ASB_MeleeWeapon;
+
 UCLASS()
 class SOULBULLET_API USB_MeleeWeaponComponent : public USB_BaseComponent
 {
 	GENERATED_BODY()
+public:
+	USB_MeleeWeaponComponent();
 	
+	virtual void BeginPlay() override;
 	
+	void WeaponSetting(ESB_MeleeWeaponType Type);
 	
+private:
+	UPROPERTY()
+	TObjectPtr<USB_MeleeWeaponDataAsset> CurrentDA;
 	
+	UPROPERTY()
+	TObjectPtr<ASB_MeleeWeapon> MeleeWeapon;
+	
+	void WeaponSpawn();
 };
