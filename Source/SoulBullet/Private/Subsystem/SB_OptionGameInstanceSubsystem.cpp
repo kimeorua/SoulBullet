@@ -17,7 +17,7 @@ void USB_OptionGameInstanceSubsystem::Initialize(FSubsystemCollectionBase& Colle
 	
 	if (const USB_DeveloperSetting_Option* Settings = USB_DeveloperSetting_Option::Get())
 	{
-		if (Settings->OptionDataAsset.IsValid())
+		if (!Settings->OptionDataAsset.IsNull())
 		{
 			OptionDA = Cast<USB_OptionDataAsset>(Settings->OptionDataAsset.TryLoad());
 		}
@@ -70,7 +70,7 @@ void USB_OptionGameInstanceSubsystem::ApplyInitialVolume()
 			UGameplayStatics::PushSoundMixModifier(GetWorld(), OptionDA->DefaultSoundMix);
 		}
 		
-		UGameplayStatics::SetSoundMixClassOverride(GetWorld(), OptionDA->DefaultSoundMix, OptionDA->MasterSoundClass, CurrentVolume, 1.0f, true);
+		UGameplayStatics::SetSoundMixClassOverride(GetWorld(), OptionDA->DefaultSoundMix, OptionDA->MasterSoundClass, CurrentVolume, 1.0f, false);
 	}
 }
 
