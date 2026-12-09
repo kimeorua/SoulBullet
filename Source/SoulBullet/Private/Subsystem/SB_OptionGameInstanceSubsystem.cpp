@@ -25,11 +25,21 @@ void USB_OptionGameInstanceSubsystem::Initialize(FSubsystemCollectionBase& Colle
 	
 	if (USB_OptionSaveGame* LoadedGame = Cast<USB_OptionSaveGame>(UGameplayStatics::LoadGameFromSlot(USB_OptionSaveGame::SaveSlotName, 0)))
 	{
-		CurrentVolume = LoadedGame->SavedVolume;
-		
+		OptionSaveGame = LoadedGame;
+	}
+	
+	else
+	{
+		OptionSaveGame = Cast<USB_OptionSaveGame>(UGameplayStatics::CreateSaveGameObject(USB_OptionSaveGame::StaticClass()));
+	}
+	
+	if (OptionSaveGame)
+	{
+		CurrentVolume = OptionSaveGame->SavedVolume;
+
 		if (UGameUserSettings* UserSettings = UGameUserSettings::GetGameUserSettings())
 		{
-			UserSettings->SetOverallScalabilityLevel(LoadedGame->SavedGraphicQualityLevel);
+			UserSettings->SetOverallScalabilityLevel(OptionSaveGame->SavedGraphicQualityLevel);
 			UserSettings->ApplySettings(false);
 		}
 	}
@@ -45,14 +55,10 @@ void USB_OptionGameInstanceSubsystem::SetMasterVolume(float NewVolume)
 	
 	if (OptionDA)
 	{
-		UGameplayStatics::SetSoundMixClassOverride(GetWorld(), OptionDA->DefaultSoundMix, OptionDA->MasterSoundClass, CurrentVolume, 1.0f, true);
+		UGameplayStatics::SetSoundMixClassOverride(GetWorld(), OptionDA->DefaultSoundMix, OptionDA->MasterSoundClass, CurrentVolume, 1.0f, false);
 	}
 	
-	if (USB_OptionSaveGame* SaveGameInstance = Cast<USB_OptionSaveGame>(UGameplayStatics::CreateSaveGameObject(USB_OptionSaveGame::StaticClass())))
-	{
-		SaveGameInstance->SavedVolume = CurrentVolume;
-		UGameplayStatics::SaveGameToSlot(SaveGameInstance, USB_OptionSaveGame::SaveSlotName, 0);
-	}
+	SaveOptionData();
 }
 
 void USB_OptionGameInstanceSubsystem::ApplyInitialVolume()
@@ -77,11 +83,7 @@ void USB_OptionGameInstanceSubsystem::SetGraphicQuality(int32 NewQualityLevel)
 		UserSettings->SetOverallScalabilityLevel(ClampedLevel);
 		UserSettings->ApplySettings(false);
 		
-		if (USB_OptionSaveGame* SaveGameInstance = Cast<USB_OptionSaveGame>(UGameplayStatics::CreateSaveGameObject(USB_OptionSaveGame::StaticClass())))
-		{
-			SaveGameInstance->SavedGraphicQualityLevel = ClampedLevel;
-			UGameplayStatics::SaveGameToSlot(SaveGameInstance, USB_OptionSaveGame::SaveSlotName, 0);
-		}
+		SaveOptionData();
 	}
 }
 
@@ -92,4 +94,19 @@ int32 USB_OptionGameInstanceSubsystem::GetGraphicQuality() const
 		return UserSettings->GetOverallScalabilityLevel();
 	}
 	return 3;
+}
+
+void USB_OptionGameInstanceSubsystem::SaveOptionData()
+{
+	if (OptionSaveGame)
+	{
+		OptionSaveGame->SavedVolume = CurrentVolume;
+
+		if (const UGameUserSettings* UserSettings = UGameUserSettings::GetGameUserSettings())
+		{
+			OptionSaveGame->SavedGraphicQualityLevel = UserSettings->GetOverallScalabilityLevel();
+		}
+
+		UGameplayStatics::SaveGameToSlot(OptionSaveGame, USB_OptionSaveGame::SaveSlotName,0);
+	}
 }

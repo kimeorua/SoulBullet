@@ -6,6 +6,7 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "SB_OptionGameInstanceSubsystem.generated.h"
 
+class USB_OptionSaveGame;
 class USB_OptionDataAsset;
 
 UCLASS()
@@ -30,4 +31,9 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<USB_OptionDataAsset> OptionDA;
+	
+	UPROPERTY()
+	TObjectPtr<USB_OptionSaveGame> OptionSaveGame;
+	
+	void SaveOptionData();
 };
