@@ -21,23 +21,24 @@ void USB_MeleeWeaponComponent::BeginPlay()
 
 void USB_MeleeWeaponComponent::WeaponDataApply(ESB_MeleeWeaponType Type)
 {
-	WeaponDataSetting(Type);
+	if (!WeaponDataSetting(Type)) { return; };
 	WeaponSpawn();
 	WeaponAnimLayerSetting();
 }
 
-void USB_MeleeWeaponComponent::WeaponDataSetting(ESB_MeleeWeaponType Type)
+bool USB_MeleeWeaponComponent::WeaponDataSetting(ESB_MeleeWeaponType Type)
 {
 	const USB_DeveloperSetting_MeleeWeapon* Settings = USB_DeveloperSetting_MeleeWeapon::Get();
-	if (!Settings || Settings->MeleeWeaponDataAssets.IsEmpty()) { return; }
+	if (!Settings || Settings->MeleeWeaponDataAssets.IsEmpty()) { return false; }
 	
 	const FSoftObjectPath* FoundPath = Settings->MeleeWeaponDataAssets.Find(Type);
-	if (!FoundPath || FoundPath->IsNull()) { return; }
+	if (!FoundPath || FoundPath->IsNull()) { return false; }
 
 	USB_MeleeWeaponDataAsset* LoadedDA = Cast<USB_MeleeWeaponDataAsset>(FoundPath->TryLoad());
-	if (!IsValid(LoadedDA) || !LoadedDA->IsRuntimeDataValid()) { return; }
+	if (!IsValid(LoadedDA) || !LoadedDA->IsRuntimeDataValid()) { return false; }
 	
 	CurrentDA = LoadedDA;
+	return true;
 }
 
 void USB_MeleeWeaponComponent::WeaponSpawn()
@@ -93,7 +94,7 @@ void USB_MeleeWeaponComponent::WeaponAnimLayerSetting()
 	UAnimInstance* AnimInstance = Mesh->GetAnimInstance();
 	if (!AnimInstance) { return; }
 
-	UClass* LoadedClass = CurrentDA->WeaponAnimLayer.Get();
+	UClass* LoadedClass = CurrentDA->WeaponAnimLayer.LoadSynchronous();
 	if (!LoadedClass) { return; }
 
 	AnimInstance->LinkAnimClassLayers(LoadedClass);

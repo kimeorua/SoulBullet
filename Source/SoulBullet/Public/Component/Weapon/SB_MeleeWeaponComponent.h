@@ -28,7 +28,7 @@ private:
 	UPROPERTY()
 	TObjectPtr<ASB_MeleeWeapon> MeleeWeapon;
 	
-	void WeaponDataSetting(ESB_MeleeWeaponType Type);
+	bool WeaponDataSetting(ESB_MeleeWeaponType Type);
 	void WeaponSpawn();
 	void WeaponAnimLayerSetting();
 };
