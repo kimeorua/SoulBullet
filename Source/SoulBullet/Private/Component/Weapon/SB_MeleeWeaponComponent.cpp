@@ -26,6 +26,20 @@ void USB_MeleeWeaponComponent::WeaponDataApply(ESB_MeleeWeaponType Type)
 	WeaponAnimLayerSetting();
 }
 
+void USB_MeleeWeaponComponent::WeaponFX(float DissolveValue)
+{
+	if (!MeleeWeapon) { return; }
+	
+	MeleeWeapon->WeaponActivateFX(DissolveValue);
+}
+
+void USB_MeleeWeaponComponent::WeaponHidden(bool bIsHidden)
+{
+	if (!MeleeWeapon) { return; }
+	
+	MeleeWeapon->HiddenWeaponMesh(bIsHidden);
+}
+
 bool USB_MeleeWeaponComponent::WeaponDataSetting(ESB_MeleeWeaponType Type)
 {
 	const USB_DeveloperSetting_MeleeWeapon* Settings = USB_DeveloperSetting_MeleeWeapon::Get();
@@ -79,6 +93,8 @@ void USB_MeleeWeaponComponent::WeaponSpawn()
 
 		MeleeWeapon->AttachToComponent(CharMesh, FAttachmentTransformRules::SnapToTargetNotIncludingScale,SocketName);
 	}
+	
+	MeleeWeapon->SettingMID();
 }
 
 void USB_MeleeWeaponComponent::WeaponAnimLayerSetting()

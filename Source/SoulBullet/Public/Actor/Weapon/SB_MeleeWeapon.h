@@ -6,9 +6,8 @@
 #include "Actor/Weapon/SB_Weapon.h"
 #include "SB_MeleeWeapon.generated.h"
 
-/**
- * 
- */
+class UMaterialInstanceDynamic;
+
 UCLASS()
 class SOULBULLET_API ASB_MeleeWeapon : public ASB_Weapon
 {
@@ -17,9 +16,15 @@ class SOULBULLET_API ASB_MeleeWeapon : public ASB_Weapon
 public:
 	ASB_MeleeWeapon();
 	
-	virtual void WeaponActivateFX() override;
-	virtual void WeaponDeactivateFX() override;
+	virtual void WeaponActivateFX(float Value) override;
+	virtual void HiddenWeaponMesh(bool bIsHidden) override;
+	
+	void SettingMID();
 	
 protected:
 	virtual void BeginPlay() override;
+	
+private:
+	UPROPERTY()
+	TArray<TObjectPtr<UMaterialInstanceDynamic>> DynamicMaterials;
 };

@@ -21,6 +21,9 @@ public:
 	
 	void WeaponDataApply(ESB_MeleeWeaponType Type);
 	
+	void WeaponFX(float DissolveValue);
+	void WeaponHidden(bool bIsHidden);
+	
 private:
 	UPROPERTY()
 	TObjectPtr<USB_MeleeWeaponDataAsset> CurrentDA;

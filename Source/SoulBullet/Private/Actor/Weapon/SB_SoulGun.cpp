@@ -8,14 +8,14 @@ ASB_SoulGun::ASB_SoulGun()
 {
 }
 
-void ASB_SoulGun::WeaponActivateFX()
+void ASB_SoulGun::WeaponActivateFX(float Value)
 {
-	Super::WeaponActivateFX();
+	Super::WeaponActivateFX(Value);
 }
 
-void ASB_SoulGun::WeaponDeactivateFX()
+void ASB_SoulGun::HiddenWeaponMesh(bool bIsHidden)
 {
-	Super::WeaponDeactivateFX();
+	Super::HiddenWeaponMesh(bIsHidden);
 }
 
 void ASB_SoulGun::BeginPlay()

@@ -8,14 +8,35 @@ ASB_MeleeWeapon::ASB_MeleeWeapon()
 {
 }
 
-void ASB_MeleeWeapon::WeaponActivateFX()
+void ASB_MeleeWeapon::WeaponActivateFX(float Value)
 {
-	Super::WeaponActivateFX();
+	for (UMaterialInstanceDynamic* MID : DynamicMaterials)
+	{
+		if (MID)
+		{
+			MID->SetScalarParameterValue(TEXT("Dissolve"),Value);
+		}
+	}
 }
 
-void ASB_MeleeWeapon::WeaponDeactivateFX()
+void ASB_MeleeWeapon::HiddenWeaponMesh(bool bIsHidden)
 {
-	Super::WeaponDeactivateFX();
+	WeaponMesh->SetHiddenInGame(bIsHidden);
+}
+
+void ASB_MeleeWeapon::SettingMID()
+{
+	if (!WeaponMesh) { return; }
+
+	for (int32 i = 0; i < WeaponMesh->GetNumMaterials(); ++i)
+	{
+		if (UMaterialInstanceDynamic* MID =WeaponMesh->CreateDynamicMaterialInstance(i))
+		{
+			DynamicMaterials.Add(MID);
+		}
+	}
+	
+	HiddenWeaponMesh(true);
 }
 
 void ASB_MeleeWeapon::BeginPlay()

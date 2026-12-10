@@ -19,11 +19,11 @@ void ASB_Weapon::SetWeaponMesh(UStaticMesh* Mesh)
 	WeaponMesh->SetStaticMesh(Mesh);
 }
 
-void ASB_Weapon::WeaponActivateFX()
+void ASB_Weapon::WeaponActivateFX(float Value)
 {
 }
 
-void ASB_Weapon::WeaponDeactivateFX()
+void ASB_Weapon::HiddenWeaponMesh(bool bIsHidden)
 {
 }
 

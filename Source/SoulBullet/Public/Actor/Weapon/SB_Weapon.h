@@ -17,8 +17,8 @@ public:
 	ASB_Weapon();
 	void SetWeaponMesh(UStaticMesh* Mesh);
 	
-	virtual void WeaponActivateFX();
-	virtual void WeaponDeactivateFX();
+	virtual void WeaponActivateFX(float Value);
+	virtual void HiddenWeaponMesh(bool bIsHidden);
 
 protected:
 	virtual void BeginPlay() override;

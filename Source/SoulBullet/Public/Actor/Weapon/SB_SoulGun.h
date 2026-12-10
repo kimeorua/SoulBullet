@@ -16,8 +16,8 @@ class SOULBULLET_API ASB_SoulGun : public ASB_Weapon
 public:
 	ASB_SoulGun();
 	
-	virtual void WeaponActivateFX() override;
-	virtual void WeaponDeactivateFX() override;
+	virtual void WeaponActivateFX(float Value) override;
+	virtual void HiddenWeaponMesh(bool bIsHidden) override;
 	
 protected:
 	virtual void BeginPlay() override;
