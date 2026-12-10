@@ -18,7 +18,7 @@ public:
 	void SetWeaponMesh(UStaticMesh* Mesh);
 	
 	virtual void WeaponActivateFX(float Value);
-	virtual void HiddenWeaponMesh(bool bIsHidden);
+	void HiddenWeaponMesh(bool bIsHidden);
 
 protected:
 	virtual void BeginPlay() override;

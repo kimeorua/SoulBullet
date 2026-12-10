@@ -17,7 +17,6 @@ public:
 	ASB_SoulGun();
 	
 	virtual void WeaponActivateFX(float Value) override;
-	virtual void HiddenWeaponMesh(bool bIsHidden) override;
 	
 protected:
 	virtual void BeginPlay() override;

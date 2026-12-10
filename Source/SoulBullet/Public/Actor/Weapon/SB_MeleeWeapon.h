@@ -17,7 +17,6 @@ public:
 	ASB_MeleeWeapon();
 	
 	virtual void WeaponActivateFX(float Value) override;
-	virtual void HiddenWeaponMesh(bool bIsHidden) override;
 	
 	void SettingMID();
 	

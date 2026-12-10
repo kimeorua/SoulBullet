@@ -25,6 +25,7 @@ void ASB_Weapon::WeaponActivateFX(float Value)
 
 void ASB_Weapon::HiddenWeaponMesh(bool bIsHidden)
 {
+	WeaponMesh->SetHiddenInGame(bIsHidden);
 }
 
 void ASB_Weapon::BeginPlay()

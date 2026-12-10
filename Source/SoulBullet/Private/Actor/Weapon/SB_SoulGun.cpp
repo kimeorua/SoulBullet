@@ -13,11 +13,6 @@ void ASB_SoulGun::WeaponActivateFX(float Value)
 	Super::WeaponActivateFX(Value);
 }
 
-void ASB_SoulGun::HiddenWeaponMesh(bool bIsHidden)
-{
-	Super::HiddenWeaponMesh(bIsHidden);
-}
-
 void ASB_SoulGun::BeginPlay()
 {
 	Super::BeginPlay();

@@ -19,11 +19,6 @@ void ASB_MeleeWeapon::WeaponActivateFX(float Value)
 	}
 }
 
-void ASB_MeleeWeapon::HiddenWeaponMesh(bool bIsHidden)
-{
-	WeaponMesh->SetHiddenInGame(bIsHidden);
-}
-
 void ASB_MeleeWeapon::SettingMID()
 {
 	if (!WeaponMesh) { return; }
