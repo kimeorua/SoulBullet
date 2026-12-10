@@ -16,12 +16,17 @@ void USB_MeleeWeaponComponent::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	WeaponSetting(ESB_MeleeWeaponType::OneHandSword);
-	
-	WeaponSpawn();
+	WeaponDataApply(ESB_MeleeWeaponType::OneHandSword);
 }
 
-void USB_MeleeWeaponComponent::WeaponSetting(ESB_MeleeWeaponType Type)
+void USB_MeleeWeaponComponent::WeaponDataApply(ESB_MeleeWeaponType Type)
+{
+	WeaponDataSetting(Type);
+	WeaponSpawn();
+	WeaponAnimLayerSetting();
+}
+
+void USB_MeleeWeaponComponent::WeaponDataSetting(ESB_MeleeWeaponType Type)
 {
 	const USB_DeveloperSetting_MeleeWeapon* Settings = USB_DeveloperSetting_MeleeWeapon::Get();
 	if (!Settings || Settings->MeleeWeaponDataAssets.IsEmpty()) { return; }
@@ -73,4 +78,23 @@ void USB_MeleeWeaponComponent::WeaponSpawn()
 
 		MeleeWeapon->AttachToComponent(CharMesh, FAttachmentTransformRules::SnapToTargetNotIncludingScale,SocketName);
 	}
+}
+
+void USB_MeleeWeaponComponent::WeaponAnimLayerSetting()
+{
+	if (!CurrentDA || !CurrentDA->IsRuntimeDataValid()) { return; }
+
+	ASB_BaseCharacter* OwningCharacter = GetOwningCharacter_Base();
+	if (!OwningCharacter) { return; }
+
+	USkeletalMeshComponent* Mesh = OwningCharacter->GetMesh();
+	if (!Mesh) { return; }
+
+	UAnimInstance* AnimInstance = Mesh->GetAnimInstance();
+	if (!AnimInstance) { return; }
+
+	UClass* LoadedClass = CurrentDA->WeaponAnimLayer.Get();
+	if (!LoadedClass) { return; }
+
+	AnimInstance->LinkAnimClassLayers(LoadedClass);
 }

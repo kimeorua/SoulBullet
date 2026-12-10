@@ -3,7 +3,9 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "AnimInstances/SB_LinkedAnimLayer.h"
 #include "DataAsset/SB_BaseDataAsset.h"
+
 #include "SB_MeleeWeaponDataAsset.generated.h"
 
 class UStaticMesh;
@@ -29,4 +31,7 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data")
 	FVector WeaponScale = FVector(1.0f, 1.0f, 1.0f);
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data|Animation")
+	TSoftClassPtr<USB_LinkedAnimLayer> WeaponAnimLayer;
 };

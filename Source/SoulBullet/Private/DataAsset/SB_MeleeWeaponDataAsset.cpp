@@ -25,6 +25,11 @@ EDataValidationResult USB_MeleeWeaponDataAsset::IsDataValid(class FDataValidatio
 		Context.AddError(FText::FromString(FString::Printf(TEXT("[%s] AttachSocketName이 지정되지 않았습니다!"), *GetName())));
 		Result = EDataValidationResult::Invalid;
 	}
+	if (!WeaponAnimLayer.IsValid())
+	{
+		Context.AddError(FText::FromString(FString::Printf(TEXT("[%s] WeaponAnimLayer가 지정되지 않았습니다!"), *GetName())));
+		Result = EDataValidationResult::Invalid;
+	}
 	return Result;
 }
 
@@ -32,11 +37,23 @@ bool USB_MeleeWeaponDataAsset::IsRuntimeDataValid() const
 {
 	bool bIsValid = Super::IsRuntimeDataValid();
 	bool bIsWeaponMesh = WeaponMesh != nullptr;
+	bool bIsWeaponAttachSocket = AttachSocketName != "";
+	bool bIsWeaponAnimLayer = WeaponAnimLayer != nullptr;
 	
 	if (!bIsWeaponMesh)
 	{
-		SB_Log(LogSBData, Error, TEXT("[%s] 런타임 데이터 검증 실패: bIsWeaponMesh가 비어있습니다."), *GetName());
+		SB_Log(LogSBData, Error, TEXT("[%s] 런타임 데이터 검증 실패: WeaponMesh가 비어있습니다."), *GetName());
 	}
 	
-	return bIsValid && bIsWeaponMesh;
+	if (!bIsWeaponAttachSocket)
+	{
+		SB_Log(LogSBData, Error, TEXT("[%s] 런타임 데이터 검증 실패: AttachSocketName이 비어있습니다."), *GetName());
+	}
+	
+	if (!bIsWeaponAnimLayer)
+	{
+		SB_Log(LogSBData, Error, TEXT("[%s] 런타임 데이터 검증 실패: WeaponAnimLayer가 비어있습니다."), *GetName());
+	}
+	
+	return bIsValid && bIsWeaponMesh && bIsWeaponAttachSocket && bIsWeaponAnimLayer;
 }

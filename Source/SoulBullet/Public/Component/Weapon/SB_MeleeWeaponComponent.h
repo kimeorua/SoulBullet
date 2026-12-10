@@ -19,7 +19,7 @@ public:
 	
 	virtual void BeginPlay() override;
 	
-	void WeaponSetting(ESB_MeleeWeaponType Type);
+	void WeaponDataApply(ESB_MeleeWeaponType Type);
 	
 private:
 	UPROPERTY()
@@ -28,5 +28,7 @@ private:
 	UPROPERTY()
 	TObjectPtr<ASB_MeleeWeapon> MeleeWeapon;
 	
+	void WeaponDataSetting(ESB_MeleeWeaponType Type);
 	void WeaponSpawn();
+	void WeaponAnimLayerSetting();
 };
